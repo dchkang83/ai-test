@@ -6,7 +6,9 @@
   "permissions": [
     "activeTab",
     "storage",
-    "scripting"
+    "scripting",
+    "contextMenus",
+    "tabs"
   ],
   "host_permissions": [
     "https://www.wanted.co.kr/*",

@@ -3,6 +3,34 @@
  * 확장 프로그램의 백그라운드 로직을 처리합니다.
  */
 
+// 컨텍스트 메뉴 (우클릭 메뉴) 생성
+function createContextMenus() {
+  if (!chrome.contextMenus) return;
+
+  chrome.contextMenus.removeAll(() => {
+    chrome.contextMenus.create({
+      id: 'extractResume',
+      title: '이력서 추출하기',
+      contexts: ['page'],
+      documentUrlPatterns: [
+        'https://www.wanted.co.kr/cv/*',
+        'https://www.rocketpunch.com/@*'
+      ]
+    });
+
+    chrome.contextMenus.create({
+      id: 'fillResume',
+      title: '이력서 입력하기',
+      contexts: ['page'],
+      documentUrlPatterns: [
+        'https://www.jobkorea.co.kr/User/Resume/*',
+        'https://www.saramin.co.kr/zf_user/member/resume*',
+        'https://www.incruit.com/myincruit/resume*'
+      ]
+    });
+  });
+}
+
 // 설치/업데이트 시
 chrome.runtime.onInstalled.addListener((details) => {
   console.log('[Resume Autofill] Extension installed/updated:', details.reason);
@@ -14,6 +42,9 @@ chrome.runtime.onInstalled.addListener((details) => {
       showFloatingButton: true
     }
   });
+
+  // 컨텍스트 메뉴 생성
+  createContextMenus();
 });
 
 // 탭 업데이트 감지
@@ -83,54 +114,26 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   }
 });
 
-// 컨텍스트 메뉴 (우클릭 메뉴)
-chrome.runtime.onInstalled.addListener(() => {
-  chrome.contextMenus.create({
-    id: 'extractResume',
-    title: '이력서 추출하기',
-    contexts: ['page'],
-    documentUrlPatterns: [
-      'https://www.wanted.co.kr/cv/*',
-      'https://www.rocketpunch.com/@*'
-    ]
+// 컨텍스트 메뉴 클릭 핸들러
+if (chrome.contextMenus) {
+  chrome.contextMenus.onClicked.addListener((info, tab) => {
+    if (info.menuItemId === 'extractResume') {
+      chrome.tabs.sendMessage(tab.id, { action: 'extractResume' }, (response) => {
+        if (response && response.success) {
+          chrome.storage.local.set({ resumeData: response.data });
+        }
+      });
+    }
+
+    if (info.menuItemId === 'fillResume') {
+      chrome.storage.local.get(['resumeData'], (result) => {
+        if (result.resumeData) {
+          chrome.tabs.sendMessage(tab.id, {
+            action: 'fillResume',
+            data: result.resumeData
+          });
+        }
+      });
+    }
   });
-
-  chrome.contextMenus.create({
-    id: 'fillResume',
-    title: '이력서 입력하기',
-    contexts: ['page'],
-    documentUrlPatterns: [
-      'https://www.jobkorea.co.kr/User/Resume/*',
-      'https://www.saramin.co.kr/zf_user/member/resume*',
-      'https://www.incruit.com/myincruit/resume*'
-    ]
-  });
-});
-
-chrome.contextMenus.onClicked.addListener((info, tab) => {
-  if (info.menuItemId === 'extractResume') {
-    chrome.tabs.sendMessage(tab.id, { action: 'extractResume' }, (response) => {
-      if (response && response.success) {
-        chrome.storage.local.set({ resumeData: response.data });
-        // 알림 표시
-        chrome.notifications?.create({
-          type: 'basic',
-          iconUrl: 'icons/icon48.png',
-          title: 'Resume Autofill',
-          message: '이력서가 추출되었습니다!'
-        });
-      }
-    });
-  }
-
-  if (info.menuItemId === 'fillResume') {
-    chrome.storage.local.get(['resumeData'], (result) => {
-      if (result.resumeData) {
-        chrome.tabs.sendMessage(tab.id, {
-          action: 'fillResume',
-          data: result.resumeData
-        });
-      }
-    });
-  }
-});
+}
