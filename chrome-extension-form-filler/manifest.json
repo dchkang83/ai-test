@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Form Capture & Fill - 폼 저장/복원",
+  "version": "1.0.0",
+  "description": "웹 페이지의 특정 영역을 선택하여 폼 데이터를 저장하고, 나중에 자동으로 채워넣습니다.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["scripts/content.js"],
+      "css": ["styles/content.css"]
+    }
+  ],
+  "commands": {
+    "capture-form": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+C",
+        "mac": "Command+Shift+C"
+      },
+      "description": "영역 선택하여 폼 저장"
+    },
+    "fill-form": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+V",
+        "mac": "Command+Shift+V"
+      },
+      "description": "저장된 폼 데이터 붙여넣기"
+    }
+  }
+}

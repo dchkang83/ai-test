@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "Resume Autofill - 이력서 자동 입력",
+  "version": "1.0.0",
+  "description": "원티드, 로켓펀치 이력서를 잡코리아, 사람인 등에 자동으로 입력합니다.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.wanted.co.kr/*",
+    "https://www.jobkorea.co.kr/*",
+    "https://www.saramin.co.kr/*",
+    "https://www.incruit.com/*",
+    "https://www.rocketpunch.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.wanted.co.kr/*",
+        "https://www.rocketpunch.com/*"
+      ],
+      "js": ["content/extractor.js"],
+      "css": ["styles/content.css"]
+    },
+    {
+      "matches": [
+        "https://www.jobkorea.co.kr/*",
+        "https://www.saramin.co.kr/*",
+        "https://www.incruit.com/*"
+      ],
+      "js": ["content/filler.js"],
+      "css": ["styles/content.css"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["styles/*", "icons/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

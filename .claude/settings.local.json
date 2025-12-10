@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(claude mcp list:*)",
+      "mcp__playwright__browser_navigate",
+      "Bash(source:*)",
+      "Bash(echo:*)",
+      "mcp__playwright__browser_snapshot",
+      "mcp__playwright__browser_click",
+      "mcp__playwright__browser_fill_form",
+      "mcp__playwright__browser_handle_dialog",
+      "Skill(resume-autofill)",
+      "mcp__playwright__browser_tabs",
+      "Bash(node scripts/generate-icons.js:*)"
+    ]
+  }
+}
