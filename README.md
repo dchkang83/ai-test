@@ -25,7 +25,7 @@
 
 ```bash
 # Node.js가 설치되어 있다면
-cd chrome-extension
+cd chrome-extension-resume-autofill
 node scripts/generate-icons.js
 
 # 또는 ImageMagick 사용
@@ -40,7 +40,7 @@ convert -background none -resize 128x128 public/icons/icon.svg icons/icon128.png
 1. Chrome 브라우저에서 `chrome://extensions` 접속
 2. 우측 상단 **개발자 모드** 활성화
 3. **압축해제된 확장 프로그램을 로드합니다** 클릭
-4. `chrome-extension` 폴더 선택
+4. `chrome-extension-resume-autofill` 폴더 선택
 5. 확장 프로그램 설치 완료!
 
 ### 사용 방법
@@ -143,7 +143,7 @@ ai-test/
 ├── .env.example              # 환경변수 예시
 ├── .gitignore
 │
-├── chrome-extension/         # Chrome 확장 프로그램
+├── chrome-extension-resume-autofill/  # Chrome 확장 프로그램 (이력서 자동입력)
 │   ├── manifest.json
 │   ├── background.js
 │   ├── popup.html
